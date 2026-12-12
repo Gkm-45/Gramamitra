@@ -1,0 +1,335 @@
+```html
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ಗ್ರಾಮ ಮಿತ್ರ (GramaMitra) – Rural Livelihood & Government Scheme Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      text-decoration: none;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', sans-serif;
+      background-color: #f4f7f4;
+      color: #1c241e;
+    }
+    .kn-font {
+      font-family: 'Noto Sans Kannada', 'Plus Jakarta Sans', sans-serif;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(20, 83, 45, 0.12);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-emerald-900 text-white sticky top-0 z-40 shadow-lg border-b border-emerald-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 via-yellow-400 to-emerald-400 p-[2px] flex items-center justify-center shadow-lg shrink-0">
+          <!-- Custom GramaMitra Emblem: Helping Hands + Education + House + Farmer -->
+          <div class="w-full h-full rounded-[14px] bg-emerald-950 flex items-center justify-center p-1">
+            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="GramaMitra Hands House Education Farmer Logo">
+              <defs>
+                <linearGradient id="gmGoldAccent" x1="12" y1="3" x2="52" y2="20" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FEF08A" />
+                  <stop offset="100%" stop-color="#F59E0B" />
+                </linearGradient>
+                <linearGradient id="gmHandsGrad" x1="8" y1="38" x2="56" y2="61" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FDE68A" />
+                  <stop offset="100%" stop-color="#F59E0B" />
+                </linearGradient>
+              </defs>
+
+              <!-- 1. EDUCATION: Golden Graduation Cap at Top -->
+              <polygon points="32,2 48,8.5 32,15 16,8.5" fill="url(#gmGoldAccent)" />
+              <path d="M23 12V16C23 17.8 27 19 32 19C37 19 41 17.8 41 16V12" fill="#D97706" />
+              <line x1="47" y1="9" x2="47" y2="16" stroke="#FDE047" stroke-width="2" stroke-linecap="round" />
+
+              <!-- 2. HOUSE (Left-Center) -->
+              <polygon points="23,21 34,29 12,29" fill="#FFFFFF" />
+              <rect x="15" y="28.5" width="16" height="11" rx="1.2" fill="#FFFFFF" />
+              <rect x="21" y="32.5" width="4" height="7" rx="0.8" fill="#064E3B" />
+              <rect x="16.5" y="31" width="3" height="3" rx="0.5" fill="#F59E0B" />
+
+              <!-- 3. FARMER WITH TURBAN & GREEN CROP (Right-Center) -->
+              <!-- Farmer Turban & Head -->
+              <ellipse cx="44" cy="22.5" rx="5.2" ry="3" fill="#FBBF24" />
+              <circle cx="44" cy="25.5" r="3.4" fill="#FDE68A" />
+              <!-- Farmer Torso & Arms -->
+              <path d="M37 39.5C37 33.5 40 30.5 44 30.5C48 30.5 51 33.5 51 39.5" fill="#34D399" />
+              <!-- Green Crop Stalk Held by Farmer -->
+              <line x1="52.5" y1="26" x2="52.5" y2="40" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M52.5 31C49.5 29 48.5 26.5 50 25.5C51.5 26.5 52.2 28.5 52.5 31Z" fill="#A7F3D0" />
+              <path d="M52.5 34C55.5 32 56.5 29.5 55 28.5C53.5 29.5 52.8 31.5 52.5 34Z" fill="#A7F3D0" />
+
+              <!-- 4. GREEN FARM FIELD HORIZON -->
+              <path d="M14 42.5C24 40 40 40 50 42.5" stroke="#10B981" stroke-width="3" stroke-linecap="round" />
+
+              <!-- 5. HELPING HANDS CRADLING EVERYTHING AT BOTTOM -->
+              <!-- Left Caring Hand -->
+              <path d="M6 39C6 47 12 54 22 57.5L29 60C30.5 60.5 31.5 59.2 30.8 57.8L27.5 52.5C22.5 50.5 17 47 13.5 41.5L10.5 37.5C9.2 36 6 37 6 39Z" fill="url(#gmHandsGrad)" />
+              <!-- Right Caring Hand -->
+              <path d="M58 39C58 47 52 54 42 57.5L35 60C33.5 60.5 32.5 59.2 33.2 57.8L36.5 52.5C41.5 50.5 47 47 50.5 41.5L53.5 37.5C54.8 36 58 37 58 39Z" fill="url(#gmHandsGrad)" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
+              ಗ್ರಾಮ ಮಿತ್ರ <span class="text-amber-300 font-bold">(GramaMitra)</span>
+            </h1>
+          </div>
+          <p class="text-[11px] text-emerald-200 font-medium">ಗ್ರಾಮೀಣ ಜೀವನೋಪಾಯ & ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಪೋರ್ಟಲ್</p>
+        </div>
+      </div>
+
+      <!-- Header Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="cloud-sync-badge" class="inline-flex items-center gap-1.5 bg-emerald-950/90 border border-emerald-500/60 text-emerald-300 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> LIVE CLOUD SYNC
+        </span>
+        <button onclick="openGoLiveModal()" class="bg-sky-600 hover:bg-sky-500 border border-sky-400 text-white px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition cursor-pointer shadow-xs" title="Publish Free Live Website">
+          <i class="fa-solid fa-globe mr-1"></i> Go Live Website
+        </button>
+        <button id="lang-toggle-btn" onclick="toggleLanguage()" class="bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+          <i class="fa-solid fa-language mr-1"></i> English
+        </button>
+
+        <!-- Guest Login Buttons -->
+        <div id="auth-guest-controls" class="flex items-center gap-1.5">
+          <button onclick="openUserLoginModal()" class="bg-emerald-700 hover:bg-emerald-600 border border-emerald-500 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer">
+            <i class="fa-solid fa-mobile-screen-button mr-1"></i> ಗ್ರಾಮಸ್ಥರ ಲಾಗಿನ್
+          </button>
+          <button onclick="openAdminLoginModal()" class="bg-amber-500 hover:bg-amber-400 text-emerald-950 px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer shadow-xs">
+            <i class="fa-solid fa-shield-halved mr-1"></i> Admin
+          </button>
+        </div>
+
+        <!-- Logged-In Badge & Logout -->
+        <div id="auth-logged-controls" class="hidden items-center gap-1.5">
+          <span id="logged-user-badge" class="bg-emerald-950 border border-amber-400/50 text-amber-300 px-2.5 py-1.5 rounded-xl text-[11px] font-bold"></span>
+          <button onclick="logoutUser()" class="bg-rose-600 hover:bg-rose-500 text-white px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer" title="Logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-emerald-950/70 border-t border-emerald-800/80">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto">
+        <button id="tab-schemes" onclick="switchTab('schemes')" class="bg-amber-500 text-emerald-950 px-3.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer transition">
+          <i class="fa-solid fa-hand-holding-heart mr-1"></i> ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು (Schemes)
+        </button>
+        <button id="tab-survey" onclick="switchTab('survey')" class="text-emerald-200 hover:bg-emerald-800/60 px-3.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer transition">
+          <i class="fa-solid fa-clipboard-list mr-1"></i> ಕ್ಷೇತ್ರ ಸಮೀಕ್ಷೆ (Field Survey)
+        </button>
+        <button id="tab-admin" onclick="switchTab('admin')" class="hidden text-amber-300 hover:bg-emerald-800/60 px-3.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer transition">
+          <i class="fa-solid fa-building-shield mr-1"></i> Sanjeevini Admin Panel
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Live Counters Banner -->
+  <section class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white py-6 px-4 shadow-inner">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-4 items-center">
+      <div class="lg:col-span-2 space-y-2">
+        <h2 id="hero-title" class="text-lg sm:text-2xl font-extrabold leading-snug">
+          ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಅರ್ಹವಾದ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ಸುಲಭವಾಗಿ ತಿಳಿಯಿರಿ
+        </h2>
+        <p id="hero-desc" class="text-xs sm:text-sm text-emerald-100 leading-relaxed">
+          ರೈತರು, ವಿದ್ಯಾರ್ಥಿಗಳು (KCET/NEET/ವಿದ್ಯಾರ್ಥಿವೇತನ), ಮಹಿಳೆಯರು, ಹಿರಿಯ ನಾಗರಿಕರು ಮತ್ತು ಗ್ರಾಮೀಣ ಕುಟುಂಬಗಳಿಗೆ ಲಭ್ಯವಿರುವ ಯೋಜನೆಗಳ ಮಾಹಿತಿ, ಅಗತ್ಯ ದಾಖಲೆಗಳು ಮತ್ತು ಧ್ವನಿ ವಿವರಣೆ.
+        </p>
+      </div>
+
+      <!-- Live Registration & Daily Login Counters -->
+      <div class="grid grid-cols-3 gap-2 bg-emerald-950/60 border border-emerald-700/70 p-3 rounded-2xl text-center">
+        <div class="bg-white/5 rounded-xl p-2">
+          <div class="text-[10px] font-bold text-amber-300 uppercase">Total Admins</div>
+          <div id="total-admin-count" class="text-lg sm:text-xl font-extrabold text-white">1</div>
+        </div>
+        <div class="bg-white/5 rounded-xl p-2">
+          <div class="text-[10px] font-bold text-emerald-300 uppercase">Total Users</div>
+          <div id="total-user-count" class="text-lg sm:text-xl font-extrabold text-white">0</div>
+        </div>
+        <div class="bg-white/5 rounded-xl p-2">
+          <div class="text-[10px] font-bold text-sky-300 uppercase">Daily Logins</div>
+          <div id="daily-login-count" class="text-lg sm:text-xl font-extrabold text-white">0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <!-- TAB 1: SCHEMES EXPLORER -->
+    <section id="view-schemes" class="space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-stone-600">ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ (Select Category)</h3>
+        <span id="results-counter" class="text-xs font-extrabold bg-emerald-100 text-emerald-900 px-3 py-1 rounded-full">15 ಯೋಜನೆಗಳು</span>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="category-pills" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2"></div>
+
+      <!-- Search & Eligibility Filter Bar -->
+      <div class="bg-white p-4 rounded-3xl shadow-xs border border-stone-200 grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div>
+          <label class="block text-[11px] font-bold text-stone-600 mb-1">ಹುಡುಕಿ (Search Scheme / Exam / Keyword)</label>
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-stone-400 text-xs"></i>
+            <input id="search-input" oninput="renderSchemes()" type="text" placeholder="ಉದಾ: KCET, PM-KISAN, ಗೃಹ ಲಕ್ಷ್ಮಿ, ಪಿಂಚಣಿ..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+        <div>
+          <label id="lbl-card-filter" class="block text-[11px] font-bold text-stone-600 mb-1">ಪಡಿತರ ಚೀಟಿ (Ration Card)</label>
+          <select id="card-filter" onchange="renderSchemes()" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="all">ಎಲ್ಲಾ ಕಾರ್ಡ್‌ಗಳು (All Cards)</option>
+            <option value="bpl">BPL / ಅಂತ್ಯೋದಯ (Antyodaya)</option>
+            <option value="apl">APL / ಸಾಮಾನ್ಯ (General)</option>
+          </select>
+        </div>
+        <div>
+          <label id="lbl-target-filter" class="block text-[11px] font-bold text-stone-600 mb-1">ಅರ್ಹ ಗುಂಪು / ಪರೀಕ್ಷೆ (Target / Exam)</label>
+          <select id="target-filter" onchange="renderSchemes()" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="all">ಎಲ್ಲಾ ನಾಗರಿಕರು (All Citizens)</option>
+            <option value="kcet">KCET / NEET / JEE ವಿದ್ಯಾರ್ಥಿಗಳು</option>
+            <option value="student">ಶಾಲಾ / ಕಾಲೇಜು ವಿದ್ಯಾರ್ಥಿಗಳು</option>
+            <option value="farmer">ರೈತರು (Farmers)</option>
+            <option value="women">ಮಹಿಳೆಯರು (Women / SHG)</option>
+            <option value="senior">ಹಿರಿಯ ನಾಗರಿಕರು (Senior / Pension)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Schemes List Grid -->
+      <div id="schemes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: FIELD SURVEY & VTU DATA COLLECTION -->
+    <section id="view-survey" class="hidden space-y-6">
+      <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-stone-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-emerald-950">ಗ್ರಾಮೀಣ ಕ್ಷೇತ್ರ ಸಮೀಕ್ಷೆ (Field Awareness Survey)</h2>
+            <p class="text-xs text-stone-500">Community Stakeholder Data Collection & CSV Export</p>
+          </div>
+          <button onclick="exportSurveyCSV()" class="bg-emerald-800 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-file-csv"></i> Export CSV for Report
+          </button>
+        </div>
+
+        <form onsubmit="submitSurvey(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-stone-50 p-4 rounded-2xl border border-stone-200 mb-6">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">ಗ್ರಾಮಸ್ಥರ ಹೆಸರು (Villager Name)</label>
+            <input id="srv-name" type="text" required placeholder="ಉದಾ: ರಮೇಶ್ ಗೌಡ" class="w-full p-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">ಗ್ರಾಮ / ವಾರ್ಡ್ (Village / Ward)</label>
+            <input id="srv-village" type="text" required placeholder="ಉದಾ: ಸೋಲದೇವನಹಳ್ಳಿ" class="w-full p-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">ವೃತ್ತಿ (Occupation)</label>
+            <select id="srv-occ" class="w-full p-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm">
+              <option value="Farmer">ರೈತರು (Farmer)</option>
+              <option value="Student">ವಿದ್ಯಾರ್ಥಿ (Student)</option>
+              <option value="Homemaker">ಗೃಹಿಣಿ (Homemaker)</option>
+              <option value="Daily Wage">ದಿನಗೂಲಿ ಕಾರ್ಮಿಕ (Daily-Wage Worker)</option>
+              <option value="Senior Citizen">ಹಿರಿಯ ನಾಗರಿಕ (Senior Citizen)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">ಹಿಂದಿನ ಯೋಜನೆ ಅರಿವು (Prior Awareness)</label>
+            <select id="srv-aware" class="w-full p-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm">
+              <option value="Low (0-1 schemes)">ಕಡಿಮೆ (0-1 ಯೋಜನೆಗಳು)</option>
+              <option value="Moderate (2-3 schemes)">ಮಧ್ಯಮ (2-3 ಯೋಜನೆಗಳು)</option>
+              <option value="High (4+ schemes)">ಹೆಚ್ಚು (4+ ಯೋಜನೆಗಳು)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">ಪ್ರಮುಖ ಸಮಸ್ಯೆ (Main Barrier)</label>
+            <select id="srv-barrier" class="w-full p-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm">
+              <option value="English/Complex Portals">ಇಂಗ್ಲಿಷ್ / ಕ್ಲಿಷ್ಟಕರ ವೆಬ್‌ಸೈಟ್</option>
+              <option value="Document Confusion">ದಾಖಲೆಗಳ ಗೊಂದಲ (RTC/Aadhaar)</option>
+              <option value="No Eligibility Info">ಅರ್ಹತೆಯ ಮಾಹಿತಿ ಕೊರತೆ</option>
+              <option value="Middlemen Fees">ಮಧ್ಯವರ್ತಿಗಳ ಅವಲಂಬನೆ</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold py-2.5 px-4 rounded-xl text-xs sm:text-sm cursor-pointer shadow-sm">
+              <i class="fa-solid fa-plus mr-1"></i> ಸಮೀಕ್ಷೆ ಸೇರಿಸಿ (Save Entry)
+            </button>
+          </div>
+        </form>
+
+        <!-- Survey Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-emerald-900 text-white">
+                <th class="p-3 rounded-tl-xl">#</th>
+                <th class="p-3">ಹೆಸರು (Name)</th>
+                <th class="p-3">ಗ್ರಾಮ (Village)</th>
+                <th class="p-3">ವೃತ್ತಿ (Occupation)</th>
+                <th class="p-3">ಅರಿವು (Awareness)</th>
+                <th class="p-3 rounded-tr-xl">ಸಮಸ್ಯೆ (Barrier)</th>
+              </tr>
+            </thead>
+            <tbody id="survey-table-body" class="divide-y divide-stone-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SANJEEVINI ADMIN DASHBOARD -->
+    <section id="view-admin" class="hidden space-y-5 max-w-full overflow-x-hidden">
+      <!-- STEP 1: DAILY LOGIN ANALYTICS -->
+      <div class="bg-sky-950 text-white rounded-3xl p-4 sm:p-5 border border-sky-800 shadow-sm">
+        <div class="flex items-center gap-2.5 mb-3">
+          <span class="w-6 h-6 rounded-full bg-sky-400 text-sky-950 text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white">Daily Login Monitor (ದೈನಂದಿನ ಲಾಗಿನ್ ವಿವರ)</h2>
+            <p class="text-[11px] text-sky-300">Real-time daily login count & Panchayat access log</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center mb-3">
+          <div class="bg-white/10 rounded-xl p-2 border border-white/10">
+            <div class="text-[10px] uppercase text-sky-200 font-bold">Total Logins</div>
+            <div id="admin-daily-total-logins" class="text-lg font-extrabold text-white">0</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-2 border border-white/10">
+            <div class="text-[10px] uppercase text-emerald-200 font-bold">Villagers</div>
+            <div id="admin-daily-user-logins" class="text-lg font-extrabold text-emerald-300">0</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-2 border border-white/10">
+            <div class="text-[10px] uppercase text-amber-200 font-bold">Admins</div>
+            <div id="admin-daily-admin-logins" class="text-lg font-extrabold text-amber-300">0</div>
+          </div>
+        </div>
+
+        <div id="daily-login-log-list" class="space-y-1.5 max-h-36 overflow-y-auto text-[11px]"></div>
+      </div>
+
+      <!-- STEP 2: EDIT / ADD TALUK, GRAM PANCHAYAT & GRAMA (VILLAGE) IN SEQUENCE -->
+      <div class="bg-white border-2 border-sky-300 rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-sky-700 text-white text-xs fon
